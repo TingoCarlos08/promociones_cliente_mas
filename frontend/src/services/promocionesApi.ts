@@ -7,12 +7,23 @@ import {
 } from '../types/promocion';
 
 function resolveApiBaseUrl(): string {
-  const configured = import.meta.env.VITE_API_BASE_URL;
-  if (configured && configured.trim() !== '') {
-    return configured.replace(/\/+$/, '');
+  const apiBase = import.meta.env.VITE_API_BASE_URL?.trim();
+  if (apiBase) {
+    return apiBase.replace(/\/+$/, '');
   }
-  const baseUrl = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
-  return `${baseUrl}/api`;
+
+  const apiUrl = import.meta.env.VITE_API_URL?.trim();
+  if (apiUrl) {
+    const normalized = apiUrl.replace(/\/+$/, '');
+    return normalized.endsWith('/api') ? normalized : `${normalized}/api`;
+  }
+
+  if (import.meta.env.DEV) {
+    const baseUrl = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+    return `${baseUrl}/api`;
+  }
+
+  return 'http://localhost:3001/api';
 }
 
 const API_BASE = resolveApiBaseUrl();
