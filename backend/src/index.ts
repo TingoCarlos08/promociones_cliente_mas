@@ -3,6 +3,7 @@ import express, { Request, Response } from 'express';
 import { getPromocionesAdapter } from './adapters/adapter.factory';
 import { env } from './config/env';
 import { promocionesRouter } from './routes/promociones.routes';
+import { ensureCsvFile } from './utils/ensureCsvFile';
 
 const app = express();
 
@@ -36,19 +37,28 @@ app.get('/api/health', (_req: Request, res: Response) => {
 
 app.use('/api', promocionesRouter);
 
-app.listen(env.port, '0.0.0.0', () => {
-  // Inicializa y valida el adaptador configurado al arrancar
+async function bootstrap(): Promise<void> {
   try {
+    if (env.dataSource === 'CSV') {
+      await ensureCsvFile();
+    }
+
     const adapter = getPromocionesAdapter();
-    console.log('==============================================================');
-    console.log(' TIA S.A. | MIS - BFF Promociones Personalizadas por Cliente');
-    console.log(` Puerto activo : http://localhost:${env.port}`);
-    console.log(` Fuente datos  : ${adapter.sourceName} (Snowflake Pattern Ready)`);
-    console.log('==============================================================');
+
+    app.listen(env.port, '0.0.0.0', () => {
+      console.log('==============================================================');
+      console.log(' TIA S.A. | MIS - BFF Promociones Personalizadas por Cliente');
+      console.log(` Puerto activo : http://0.0.0.0:${env.port}`);
+      console.log(` Fuente datos  : ${adapter.sourceName} (Snowflake Pattern Ready)`);
+      console.log('==============================================================');
+    });
   } catch (err) {
     console.error(
-      '[Advertencia Configuración]:',
+      '[Error Fatal Arranque]:',
       err instanceof Error ? err.message : String(err)
     );
+    process.exit(1);
   }
-});
+}
+
+void bootstrap();

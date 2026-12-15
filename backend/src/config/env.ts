@@ -25,6 +25,7 @@ export interface AppEnv {
   mockLatencyMs: number;
   publicBaseUrl: string;
   csvFilePath: string;
+  csvDownloadUrl: string;
   snowflake: SnowflakeConfig;
 }
 
@@ -51,6 +52,7 @@ export const env: AppEnv = {
   mockLatencyMs: Number(process.env.MOCK_LATENCY_MS ?? 300),
   publicBaseUrl: (process.env.PUBLIC_BASE_URL || defaultPublicUrl).replace(/\/+$/, ''),
   csvFilePath: resolveCsvPath(process.env.CSV_FILE_PATH),
+  csvDownloadUrl: (process.env.CSV_DOWNLOAD_URL || '').trim(),
   snowflake: {
     account: process.env.SNOWFLAKE_ACCOUNT || '',
     username: process.env.SNOWFLAKE_USER || '',
