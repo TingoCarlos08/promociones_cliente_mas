@@ -15,6 +15,13 @@ app.use(
 app.use(express.json());
 
 /**
+ * Healthcheck básico para plataformas PaaS (Render)
+ */
+app.get('/health', (_req: Request, res: Response) => {
+  res.status(200).json({ status: 'ok' });
+});
+
+/**
  * Healthcheck e información de origen de datos activo (sin exponer credenciales)
  */
 app.get('/api/health', (_req: Request, res: Response) => {
@@ -29,7 +36,7 @@ app.get('/api/health', (_req: Request, res: Response) => {
 
 app.use('/api', promocionesRouter);
 
-app.listen(env.port, () => {
+app.listen(env.port, '0.0.0.0', () => {
   // Inicializa y valida el adaptador configurado al arrancar
   try {
     const adapter = getPromocionesAdapter();

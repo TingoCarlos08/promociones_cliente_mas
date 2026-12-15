@@ -42,13 +42,14 @@ function resolveCsvPath(rawPath: string | undefined): string {
 
 const dataSource = parseDataSource(process.env.DATA_SOURCE);
 const port = Number(process.env.PORT) || 3001;
+const defaultPublicUrl = process.env.RENDER_EXTERNAL_URL || `http://localhost:${port}`;
 
 export const env: AppEnv = {
   port,
-  corsOrigin: process.env.CORS_ORIGIN || '*',
+  corsOrigin: process.env.CORS_ORIGIN || process.env.FRONTEND_URL || '*',
   dataSource,
   mockLatencyMs: Number(process.env.MOCK_LATENCY_MS ?? 300),
-  publicBaseUrl: (process.env.PUBLIC_BASE_URL || `http://localhost:${port}`).replace(/\/+$/, ''),
+  publicBaseUrl: (process.env.PUBLIC_BASE_URL || defaultPublicUrl).replace(/\/+$/, ''),
   csvFilePath: resolveCsvPath(process.env.CSV_FILE_PATH),
   snowflake: {
     account: process.env.SNOWFLAKE_ACCOUNT || '',
