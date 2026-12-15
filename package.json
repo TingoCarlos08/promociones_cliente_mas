@@ -1,0 +1,18 @@
+{
+  "name": "tia-mis-promociones-personalizadas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Módulo portable 'Promociones personalizadas por cliente' para TIA S.A. (MIS) — Frontend React + Backend BFF con adaptadores Mock y Snowflake",
+  "scripts": {
+    "dev": "concurrently -n \"BFF,WEB\" -c \"red,cyan\" \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "start": "npm --prefix backend run start",
+    "typecheck": "npm --prefix backend run typecheck && npm --prefix frontend run typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
